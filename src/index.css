@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm Sand Eco Palette (Light Mode) */
+    --background: 40 25% 97%;         /* #faf8f5 Warm Sand */
+    --foreground: 163 45% 12%;        /* Deep Forest Charcoal */
+
+    --card: 0 0% 100%;                /* Crisp White Card */
+    --card-foreground: 163 45% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 163 45% 12%;
+
+    /* Deep Forest Green Primary */
+    --primary: 163 65% 18%;           /* #0e382b */
+    --primary-foreground: 140 50% 98%;
+    --primary-glow: 142 70% 45%;
+
+    /* Soft Mint Secondary */
+    --secondary: 158 50% 92%;         /* #d1fae5 */
+    --secondary-foreground: 163 60% 16%;
+    --secondary-glow: 158 64% 75%;
+
+    /* Luminous Yellow-Green Glow Accent */
+    --accent: 84 85% 42%;             /* #65a30d Luminous leaf glow */
+    --accent-foreground: 140 50% 98%;
+    --accent-glow: 84 95% 55%;
+
+    --muted: 40 18% 92%;              /* Light Sand Muted */
+    --muted-foreground: 163 15% 42%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 40 18% 88%;
+    --input: 40 18% 88%;
+    --ring: 142 70% 36%;
+
+    --radius: 0.875rem;
+  }
+
+  .dark {
+    /* Deep Forest Abyss (Dark Mode) */
+    --background: 163 50% 5%;         /* #051510 Deep Night Forest */
+    --foreground: 140 35% 96%;        /* Mint White */
+
+    --card: 163 40% 8.5%;             /* Dark Forest Slate */
+    --card-foreground: 140 35% 96%;
+
+    --popover: 163 40% 8.5%;
+    --popover-foreground: 140 35% 96%;
+
+    /* Radiant Leaf Green Primary */
+    --primary: 142 65% 42%;           /* #16a34a */
+    --primary-foreground: 163 50% 5%;
+    --primary-glow: 142 76% 55%;
+
+    /* Deep Forest Shadow Secondary */
+    --secondary: 163 30% 15%;
+    --secondary-foreground: 140 35% 92%;
+    --secondary-glow: 158 50% 40%;
+
+    /* Electric Yellow-Green Glow Accent */
+    --accent: 84 95% 52%;             /* #84cc16 / #a3e635 */
+    --accent-foreground: 163 60% 8%;
+    --accent-glow: 84 100% 65%;
+
+    --muted: 163 25% 13%;
+    --muted-foreground: 150 15% 65%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 163 25% 16%;
+    --input: 163 25% 16%;
+    --ring: 84 95% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground min-h-screen transition-colors duration-200;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@layer components {
+  /* Glowing badges and indicators */
+  .glow-badge {
+    box-shadow: 0 0 12px -2px hsl(var(--accent) / 0.45);
+  }
+
+  .glow-border {
+    border-color: hsl(var(--accent) / 0.6);
+    box-shadow: 0 0 15px -3px hsl(var(--accent) / 0.35);
+  }
+
+  /* Nature Glassmorphism */
+  .eco-glass {
+    @apply bg-card/85 backdrop-blur-md border border-border/70 shadow-sm;
+  }
+
+  /* Page transition wrapper */
+  .page-fade-in {
+    animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
